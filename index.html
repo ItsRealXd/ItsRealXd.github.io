@@ -137,7 +137,7 @@
         <table class="nested">
           <tr>
             <td><img src="lesya_1884.jpg" alt="Рисунок 1"><br>Рисунок 1</td>
-            <td>Я студентка <sup>ХНЕУ</sup></td>
+            <td><span id="student-label">Я студент</span> <sup>ХНЕУ</sup></td>
             <td><img src="lesya_1881.jpg" alt="Рисунок 1"><br>Рисунок 1</td>
           </tr>
           <tr>
@@ -180,6 +180,15 @@
   <p class="footer">
     Контрольна робота з HTML. Варіант № 1. Виконала: студентка групи I10 Заботіна Софія, 2026 р.
   </p>
+
+  <script>
+    const label = document.getElementById('student-label');
+    document.querySelectorAll('input[name="gender"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        label.textContent = radio.value === 'female' ? 'Я студентка' : 'Я студент';
+      });
+    });
+  </script>
 
 </body>
 </html>
