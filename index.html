@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Контрольна робота з HTML. Варіант №1: таблична верстка 6×6, кольорові клітинки, вкладена таблиця, форма та список.">
+  <meta name="keywords" content="HTML, контрольна робота, таблиця 6×6, CSS, варіант 1">
+  <title>Контрольна робота з HTML — Варіант № 1 — Заботіна Софія</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 20px;
+      background: #faf7f0;
+      color: #111111;
+      font-family: "Times New Roman", serif;
+    }
+
+    h1 {
+      margin: 8px 0 16px;
+      text-align: center;
+      font-size: 24px;
+    }
+
+    table.layout {
+      width: 900px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      table-layout: fixed;
+      background: #ffffff;
+    }
+
+    table.layout > tbody > tr > td {
+      border: 1px solid #000000;
+      padding: 8px;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 16px;
+    }
+
+    .blue   { background: #add8e6; }
+    .yellow { background: #ffe44d; }
+    .green  { background: #90ee90; }
+    .red    { background: #ff8a8a; }
+
+    .bgpic {
+      background-image: url('bg_pattern.jpg');
+      background-repeat: repeat;
+    }
+
+    .left   { text-align: left; }
+    .gender { text-align: left; }
+
+    .gender label {
+      display: block;
+      margin: 3px 0;
+      cursor: pointer;
+    }
+
+    table.nested {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+    }
+
+    table.nested td {
+      border: 1px solid #000000;
+      padding: 6px;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 14px;
+    }
+
+    table.nested img {
+      display: block;
+      width: 105px;
+      height: 140px;
+      margin: 0 auto 4px;
+      border: 1px solid #444444;
+      object-fit: cover;
+    }
+
+    ul.ads {
+      margin: 0;
+      padding-left: 18px;
+      text-align: left;
+    }
+
+    ul.ads ul      { list-style-type: circle; padding-left: 16px; }
+    ul.ads ul ul   { list-style-type: square; padding-left: 16px; }
+
+    table.layout a {
+      color: #000000;
+      text-decoration: none;
+    }
+
+    table.layout a:hover {
+      color: #000000;
+      text-decoration: underline;
+    }
+
+    .footer {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12px;
+      color: #555555;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Варіант № 1</h1>
+
+  <table class="layout">
+    <tr>
+      <td colspan="2" rowspan="2" class="blue gender">
+        <b>Вкажіть Вашу стать:</b>
+        <form action="#" method="post">
+          <label><input type="radio" name="gender" value="male" checked> чоловіча</label>
+          <label><input type="radio" name="gender" value="female"> жіноча</label>
+        </form>
+      </td>
+      <td colspan="2"><a href="https://uk.wikipedia.org/wiki/Леся_Українка" target="_blank" title="Стаття у Вікіпедії">Гіперпосилання 1</a></td>
+      <td></td>
+      <td><a href="https://uk.wikisource.org/wiki/Автор:Леся_Українка" target="_blank" title="Твори у Вікіджерелах">Гіперпосилання 2</a></td>
+    </tr>
+    <tr>
+      <td colspan="4" class="bgpic"><b>Фоновий рисунок</b></td>
+    </tr>
+    <tr>
+      <td rowspan="3" class="left">
+        <a href="https://uk.wikipedia.org/wiki/Реклама" target="_blank">А. <u>Реклама</u></a><br>
+        B. Медіа<br>
+        <b>C. Бізнес</b>
+      </td>
+      <td></td>
+      <td colspan="3" rowspan="3">
+        <table class="nested">
+          <tr>
+            <td><img src="lesya_1884.jpg" alt="Рисунок 1"><br>Рисунок 1</td>
+            <td>Я студентка <sup>ХНЕУ</sup></td>
+            <td><img src="lesya_1881.jpg" alt="Рисунок 1"><br>Рисунок 1</td>
+          </tr>
+          <tr>
+            <td><img src="lesya_1884.jpg" alt="Рисунок 1"><br>Рисунок 1</td>
+            <td><img src="lesya_1901.jpg" alt="Рисунок 2"><br>Рисунок 2</td>
+            <td><img src="lesya_1889.jpg" alt="Рисунок 3"><br>Рисунок 3</td>
+          </tr>
+        </table>
+      </td>
+      <td class="green">Зелений</td>
+    </tr>
+    <tr>
+      <td class="yellow">Жовтий</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>
+        <ul class="ads">
+          <li>Реклама
+            <ul>
+              <li><i>Медіа</i>
+                <ul>
+                  <li><b>Бізнес</b></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td>&copy; 2024</td>
+      <td class="red">Червоний</td>
+      <td colspan="3"><a href="https://commons.wikimedia.org/wiki/Category:Lesya_Ukrainka" target="_blank" title="Фотографії у Вікісховищі">Гіперпосилання 3</a></td>
+      <td></td>
+    </tr>
+  </table>
+
+  <p class="footer">
+    Контрольна робота з HTML. Варіант № 1. Виконала: студентка групи I10 Заботіна Софія, 2026 р.
+  </p>
+
+</body>
+</html>
